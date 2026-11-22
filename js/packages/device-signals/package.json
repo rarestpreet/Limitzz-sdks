@@ -1,0 +1,21 @@
+{
+  "name": "@limitzz/device-signals",
+  "version": "0.1.0",
+  "description": "Consent-gated, low-detail, hashed browser device signals for Limitzz abuse detection",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

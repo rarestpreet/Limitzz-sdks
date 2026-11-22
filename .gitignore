@@ -1,0 +1,22 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.npmrc
+
+# Java / Maven / Gradle
+target/
+build/
+.gradle/
+*.class
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Local secrets
+.env
+.env.*

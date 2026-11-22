@@ -1,0 +1,34 @@
+# Example: the Limitzz starter configured from the environment.
+#   LIMITZZ_API_KEY=<key with Manage permission> LIMITZZ_BASE_URL=http://localhost:8081 java -jar target/*.jar
+server:
+  port: ${PORT:3200}
+  # The k6 workload plays many users through X-Forwarded-For from localhost
+  forward-headers-strategy: native
+
+limitzz:
+  api-key: ${LIMITZZ_API_KEY}
+  base-url: ${LIMITZZ_BASE_URL:http://localhost:8081}
+  project: ${LIMITZZ_PROJECT:example-spring}
+  create-if-not-exist: true
+  timeout: 1s
+  user-id-header: X-User-Id
+  # Template for policies created on first use (e.g. /orders/{id})
+  default-policy:
+    type: fixed-window
+    limit: 5
+    window: 1m
+    per: ip
+  # Declared in configuration and ensured at start-up
+  policies:
+    - endpoint: /catalog
+      type: rate
+      limit: 1
+      window: 1s
+      burst: 20
+      per: ip
+    # Looser than the default template, so credential-stuffing detection is what stops attackers
+    - endpoint: /login
+      type: fixed-window
+      limit: 100
+      window: 1m
+      per: ip

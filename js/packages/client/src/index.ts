@@ -12,7 +12,7 @@ export {
   ThrottledError,
   NetworkError,
 } from './errors.js';
-export { KNOWN_REASONS } from './types.js';
+export { KNOWN_REASONS, Outcome } from './types.js';
 export type {
   CheckContext,
   Decision,

@@ -11,7 +11,8 @@ import jakarta.servlet.http.HttpServletRequest;
  * @PostMapping("/login")
  * ResponseEntity<?> login(@RequestBody Credentials c, HttpServletRequest request) {
  *     boolean ok = auth.verify(c);
- *     LimitzzReport.outcome(request, ok ? FeedbackOutcome.SUCCESS : FeedbackOutcome.FAILURE);
+ *     LimitzzReport.outcome(request, ok ? FeedbackOutcome.LOGIN_SUCCESS
+ *             : exists ? FeedbackOutcome.LOGIN_FAILED_BAD_PASSWORD : FeedbackOutcome.LOGIN_FAILED_UNKNOWN_USER);
  *     ...
  * }
  * }</pre>

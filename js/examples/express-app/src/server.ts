@@ -9,7 +9,7 @@
  * The k6 workload drives this app (SDK_NODE_URL) to verify the SDK end to end.
  */
 import express from 'express';
-import { LimitzzClient } from '@limitzz/client';
+import { LimitzzClient, Outcome } from '@limitzz/client';
 import { limitzz } from '@limitzz/express';
 
 const client = new LimitzzClient({
@@ -53,9 +53,13 @@ const loginGuard = limitzz({
   policy: { algorithmType: 'ANCHORED_WINDOW', algorithmConfig: { limit: 100, windowMs: 60_000 }, keyStrategy: { type: 'IP' }, failMode: 'FAIL_OPEN' },
 });
 
+// Demo accounts; any other username is unknown
+const ACCOUNTS = new Set(['alice@example.test', 'bob@example.test']);
+
 app.post('/login', loginGuard, (req, res) => {
-  const ok = req.body?.password === 'correct-horse';
-  req.limitzz?.report(ok ? 'SUCCESS' : 'FAILURE');
+  const known = ACCOUNTS.has(req.body?.username);
+  const ok = known && req.body?.password === 'correct-horse';
+  req.limitzz?.report(ok ? Outcome.LOGIN_SUCCESS : known ? Outcome.LOGIN_FAILED_BAD_PASSWORD : Outcome.LOGIN_FAILED_UNKNOWN_USER);
   res.status(ok ? 200 : 401).json({ ok, limitzz: summary(req) });
 });
 

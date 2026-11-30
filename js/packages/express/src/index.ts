@@ -4,7 +4,10 @@ import type { CheckContext, Decision, FeedbackOutcome, LimitzzClientOptions, Pol
 
 export interface LimitzzRequestState {
   decision: Decision;
-  /** Record a login (or OTP / password reset) outcome; sent with the status code when the response finishes. */
+  /**
+   * Record an authentication outcome (e.g. Outcome.LOGIN_FAILED_UNKNOWN_USER); sent with the status code when the
+   * response finishes.
+   */
   report(outcome: FeedbackOutcome): void;
 }
 
@@ -126,5 +129,5 @@ function routeTemplate(req: Request): string | undefined {
   return full.replace(/:([A-Za-z0-9_]+)\??/g, '{$1}') || '/';
 }
 
-export { LimitzzClient } from '@limitzz/client';
-export type { Decision, LimitzzClientOptions, PolicyTemplate } from '@limitzz/client';
+export { LimitzzClient, Outcome } from '@limitzz/client';
+export type { Decision, FeedbackOutcome, LimitzzClientOptions, PolicyTemplate } from '@limitzz/client';

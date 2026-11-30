@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Example: a Spring Boot API protected by Limitzz through the starter. No Limitzz code in the controllers except
@@ -25,6 +26,9 @@ import java.util.Map;
 @SpringBootApplication
 @RestController
 public class ExampleApplication {
+
+    /** Demo accounts; any other username is unknown. */
+    private static final Set<String> ACCOUNTS = Set.of("alice@example.test", "bob@example.test");
 
     public static void main(String[] args) {
         SpringApplication.run(ExampleApplication.class, args);
@@ -49,8 +53,10 @@ public class ExampleApplication {
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, String> body, HttpServletRequest request) {
-        boolean ok = "correct-horse".equals(body.get("password"));
-        LimitzzReport.outcome(request, ok ? FeedbackOutcome.SUCCESS : FeedbackOutcome.FAILURE);
+        boolean known = ACCOUNTS.contains(body.get("username"));
+        boolean ok = known && "correct-horse".equals(body.get("password"));
+        LimitzzReport.outcome(request, ok ? FeedbackOutcome.LOGIN_SUCCESS
+                : known ? FeedbackOutcome.LOGIN_FAILED_BAD_PASSWORD : FeedbackOutcome.LOGIN_FAILED_UNKNOWN_USER);
         return ResponseEntity.status(ok ? 200 : 401).body(Map.of("ok", ok, "limitzz", summary(request)));
     }
 

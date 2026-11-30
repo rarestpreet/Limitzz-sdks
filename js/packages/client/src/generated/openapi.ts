@@ -643,7 +643,7 @@ export interface components {
         FeedbackRequest: {
             decisionId: string;
             /** @enum {string} */
-            outcome?: "SUCCESS" | "FAILURE";
+            outcome?: "SUCCESS" | "FAILURE" | "LOGIN_SUCCESS" | "LOGIN_FAILED_UNKNOWN_USER" | "LOGIN_FAILED_BAD_PASSWORD" | "ACCOUNT_LOCKED" | "MFA_FAILED" | "OTP_FAILED" | "PASSWORD_RESET_REQUESTED";
             /** Format: int32 */
             statusCode?: number;
         };
